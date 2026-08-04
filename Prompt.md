@@ -1,3 +1,4 @@
+```
 Act as a Principal Java Architect and Micronaut Expert.
 
 Generate a complete, production-ready Employee Management PoC that runs locally on my machine.
@@ -187,3 +188,4 @@ At the end provide:
 8. Health Endpoint
 9. Example API requests
 10. Expected output screenshots (described)
+```
