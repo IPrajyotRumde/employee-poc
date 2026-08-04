@@ -1,0 +1,51 @@
+micronaut:
+  application:
+    name: employee-poc
+  server:
+    port: 8080
+  router:
+    static-resources:
+      static:
+        enabled: true
+        mapping: /**
+        index: index.html
+        paths:
+          - classpath:static
+  openapi:
+    enabled: true
+    views:
+      openapi:
+        enabled: true
+endpoints:
+  all:
+    enabled: true
+    sensitive: false
+  health:
+    enabled: true
+    sensitive: false
+management:
+  endpoints:
+    all:
+      enabled: true
+      sensitive: false
+
+datasources:
+  default:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:employee_poc}?options=-c%20TimeZone=UTC
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    dialect: POSTGRES
+    schema-generate: NONE
+    max-pool-size: 20
+
+flyway:
+  datasources:
+    default:
+      enabled: true
+  locations: classpath:db/migration
+  baseline-on-migrate: true
+
+test:
+  resources:
+    enabled: false
